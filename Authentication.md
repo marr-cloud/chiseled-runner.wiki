@@ -16,9 +16,9 @@ Use a dedicated machine account, not a personal one.
 
 Tokens are minted on demand and expire after an hour, nothing long-lived sits in your `.env` except the app's private key.
 
-1. Create an app with **Self-hosted runners: read and write** (organisation permission) for org runners, or **Administration: read and write** (repository permission) for repo runners.
-2. Install it on the organisation or repository.
-3. Generate a private key and set:
+1.  Create an app with **Self-hosted runners: read and write** (organisation permission) for org runners, or **Administration: read and write** (repository permission) for repo runners.
+2.  Install it on the organisation or repository.
+3.  Generate a private key and set:
 
 ```env
 APP_ID=123456

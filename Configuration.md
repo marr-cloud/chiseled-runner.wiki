@@ -49,8 +49,6 @@ Secrets (`ACCESS_TOKEN`, `RUNNER_TOKEN`, `APP_PRIVATE_KEY`) also accept a `_FILE
 
 ## Command line
 
-```
-ghr [--dry-run] [--version] [-- COMMAND [ARGS...]]
-```
+    ghr [--dry-run] [--version] [-- COMMAND [ARGS...]]
 
 With a command, `ghr` registers the runner, runs the command once instead of the runner, then deregisters. This is mostly useful for debugging.

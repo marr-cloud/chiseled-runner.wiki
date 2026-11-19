@@ -15,9 +15,9 @@ Each replica also gets its own work directory (`<RUNNER_WORKDIR_ROOT>/<runner na
 
 ## Recommended settings
 
-- `EPHEMERAL=true` (the default in `compose.yaml`): each container takes exactly one job and exits, and `restart: unless-stopped` brings up a clean replacement. Jobs never see state left by a previous job.
-- `stop_grace_period: 2m`, already set: on `docker compose stop`, the runner gets time to cancel its job and deregister. Without a grace period Docker kills it after 10 seconds and the runner stays listed as offline in GitHub.
-- `init: true`, already set: reaps processes orphaned by workflow steps.
+*   `EPHEMERAL=true` (the default in `compose.yaml`): each container takes exactly one job and exits, and `restart: unless-stopped` brings up a clean replacement. Jobs never see state left by a previous job.
+*   `stop_grace_period: 2m`, already set: on `docker compose stop`, the runner gets time to cancel its job and deregister. Without a grace period Docker kills it after 10 seconds and the runner stays listed as offline in GitHub.
+*   `init: true`, already set: reaps processes orphaned by workflow steps.
 
 ## Beyond one host
 

@@ -10,10 +10,10 @@ docker compose -f compose.yaml -f compose.docker.yaml up -d --scale runner=4
 
 The override does four things:
 
-1. Uses the `-docker` image, which adds the static `docker` CLI.
-2. Adds the socket's group to the container (`group_add`). The runner stays a non-root user.
-3. Mounts the socket.
-4. Mounts `/tmp/runners` at the **same path** inside and outside the container and points `RUNNER_WORKDIR_ROOT` at it. Docker resolves bind-mount paths on the host, so a job that does `-v $GITHUB_WORKSPACE:/work` only works if the path means the same thing on both sides. Each replica uses `/tmp/runners/<runner name>`.
+1.  Uses the `-docker` image, which adds the static `docker` CLI.
+2.  Adds the socket's group to the container (`group_add`). The runner stays a non-root user.
+3.  Mounts the socket.
+4.  Mounts `/tmp/runners` at the **same path** inside and outside the container and points `RUNNER_WORKDIR_ROOT` at it. Docker resolves bind-mount paths on the host, so a job that does `-v $GITHUB_WORKSPACE:/work` only works if the path means the same thing on both sides. Each replica uses `/tmp/runners/<runner name>`.
 
 The directory must exist and belong to uid 1001 before `up` (the `install -d` line above). The override mounts it with `create_host_path: false`, so if it is missing Compose stops with `bind source path does not exist` instead of Docker silently creating it as root.
 

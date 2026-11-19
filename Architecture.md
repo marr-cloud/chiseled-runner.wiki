@@ -2,12 +2,12 @@
 
 ## What `ghr` does
 
-1. Reads its configuration from the environment and validates it. Fails fast with exit code 2 on bad input.
-2. Removes stale registration files left in the container's writable layer by a previous run.
-3. Gets a registration token (PAT, or GitHub App JWT then installation token).
-4. Runs `bin/Runner.Listener configure --unattended --replace ...`.
-5. Runs `bin/Runner.Listener run`, forwarding `SIGTERM`, `SIGINT`, `SIGQUIT` and `SIGHUP` to it.
-6. On exit, gets a remove token and runs `bin/Runner.Listener remove`, unless the runner already removed itself (ephemeral runners do).
+1.  Reads its configuration from the environment and validates it. Fails fast with exit code 2 on bad input.
+2.  Removes stale registration files left in the container's writable layer by a previous run.
+3.  Gets a registration token (PAT, or GitHub App JWT then installation token).
+4.  Runs `bin/Runner.Listener configure --unattended --replace ...`.
+5.  Runs `bin/Runner.Listener run`, forwarding `SIGTERM`, `SIGINT`, `SIGQUIT` and `SIGHUP` to it.
+6.  On exit, gets a remove token and runs `bin/Runner.Listener remove`, unless the runner already removed itself (ephemeral runners do).
 
 The container's exit code is the runner's.
 
@@ -15,9 +15,9 @@ The container's exit code is the runner's.
 
 They are bash wrappers that:
 
-- run `ldd` and `ldconfig -NXv | grep libicu` before configuring, which cannot work in an image with no `ldd`, no `ldconfig` and no `ld.so.cache`;
-- implement a restart loop in `run-helper.sh`;
-- do not forward signals unless `RUNNER_MANUALLY_TRAP_SIG` is set.
+*   run `ldd` and `ldconfig -NXv | grep libicu` before configuring, which cannot work in an image with no `ldd`, no `ldconfig` and no `ld.so.cache`;
+*   implement a restart loop in `run-helper.sh`;
+*   do not forward signals unless `RUNNER_MANUALLY_TRAP_SIG` is set.
 
 `ghr` does the same work in Go, in a few dozen lines, so the image needs none of that machinery.
 
@@ -41,18 +41,16 @@ GitHub requires runners to stay reasonably current, and by default the runner do
 
 ## Image layout
 
-```
-/usr/local/bin/ghr          the entrypoint
-/actions-runner             the runner (owned by uid 1001)
-/_work                      default work root
-/opt/hostedtoolcache        tool cache for setup-* actions
-/usr/bin/{bash,git,curl,..} chiselled Ubuntu packages (see slices/)
-/usr/lib/git-core/git-submodule, git-sh-setup, git-sh-i18n
-                            from the release's git package: no slice ships
-                            them and actions/checkout needs `git submodule`
-/var/lib/dpkg/status.d/     one record per package, for scanners (see Security)
-/var/lib/chisel/            chisel's manifest
-```
+    /usr/local/bin/ghr          the entrypoint
+    /actions-runner             the runner (owned by uid 1001)
+    /_work                      default work root
+    /opt/hostedtoolcache        tool cache for setup-* actions
+    /usr/bin/{bash,git,curl,..} chiselled Ubuntu packages (see slices/)
+    /usr/lib/git-core/git-submodule, git-sh-setup, git-sh-i18n
+                                from the release's git package: no slice ships
+                                them and actions/checkout needs `git submodule`
+    /var/lib/dpkg/status.d/     one record per package, for scanners (see Security)
+    /var/lib/chisel/            chisel's manifest
 
 The rootfs is assembled in an `ubuntu:<release>` stage on the build platform: chisel downloads and verifies packages for the target architecture, so arm64 images build without emulation.
 

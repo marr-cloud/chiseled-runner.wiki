@@ -24,6 +24,6 @@
 
 ## Known limitations
 
-- On `noble` no Kerberos libraries are included, so Kerberos/NTLM-authenticated proxies are not supported (`resolute` ships them with curl).
-- The runner's self-update path (exit codes 3 and 4) is handled like `run-helper.sh` does, waiting up to 30 seconds for the update script. An update lives only in the container's writable layer and is lost on the next container, so prefer `DISABLE_AUTO_UPDATE=true` with weekly image refreshes.
-- `git` has no hook templates (`warning: templates not found` on `git init`); harmless.
+*   On `noble` no Kerberos libraries are included, so Kerberos/NTLM-authenticated proxies are not supported (`resolute` ships them with curl).
+*   The runner's self-update path (exit codes 3 and 4) is handled like `run-helper.sh` does, waiting up to 30 seconds for the update script. An update lives only in the container's writable layer and is lost on the next container, so prefer `DISABLE_AUTO_UPDATE=true` with weekly image refreshes.
+*   `git` has no hook templates (`warning: templates not found` on `git init`); harmless.
